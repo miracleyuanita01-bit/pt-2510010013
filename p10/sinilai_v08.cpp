@@ -117,7 +117,7 @@ string bacaNama() {
         if (!ada_huruf) {
             cout << "Nama tidak boleh kosong.\n";
         } else if (ada_angka) {
-            cout << "Nama tidak boleh mengandung angka.\n";
+            cout << "Nama tidak boleh mengandung angka. \n";
         } else {
             sah = true;
         }
