@@ -60,37 +60,82 @@ int main() {
 
 int bacaBulat(string label, int bawah, int atas) {
     int nilai = 0;
-    cout << "[belum dirinci] bacaBulat, " << label << " (" << bawah << "-" << atas << "): ";
+    cout << label << ": ";
     cin >> nilai;
+    while (cin.fail() || nilai < bawah || nilai > atas) {
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout << "Harus bilangan bulat " << bawah << " sampai " << atas << ". " << label << ": ";
+        cin >> nilai;
+    }
+    cin.ignore(1000, '\n');
     return nilai;
 }
 
 void tampilkanStok(const string nama[], const int harga[], const int stok[], int jumlah) {
-    cout << "[belum dirinci] tampilkanStok\n";
+    cout << "\n" << left << setw(4) << "No" << setw(16) << "Barang"
+         << right << setw(8) << "Harga" << setw(6) << "Stok" << "\n";
+    for (int i = 0; i < jumlah; i++) {
+        cout << left << setw(4) << i + 1 << setw(16) << nama[i]
+             << right << setw(8) << harga[i] << setw(6) << stok[i] << "\n";
+    }
 }
 
 int pilihBarang(const string nama[], const int harga[], const int stok[], int jumlah) {
-    cout << "[belum dirinci] pilihBarang\n";
-    return -1;
+    tampilkanStok(nama, harga, stok, jumlah);
+    int nomor = bacaBulat("Nomor barang (0 batal)", 0, jumlah);
+    return nomor - 1;
 }
 
 void barangMasuk(const string nama[], const int harga[], int stok[], int jumlah) {
-    cout << "[belum dirinci] barangMasuk\n";
+    int i = pilihBarang(nama, harga, stok, jumlah);
+    if (i < 0) {
+        return;
+    }
+    int ruang = MAKS_STOK - stok[i];
+    if (ruang == 0) {
+        cout << "Stok " << nama[i] << " sudah penuh.\n";
+        return;
+    }
+    stok[i] += bacaBulat("Banyak masuk", 1, ruang);
+    cout << "Stok " << nama[i] << " sekarang " << stok[i] << ".\n";
 }
 
 void barangKeluar(const string nama[], const int harga[], int stok[], int jumlah) {
-    cout << "[belum dirinci] barangKeluar\n";
+    int i = pilihBarang(nama, harga, stok, jumlah);
+    if (i < 0) {
+        return;
+    }
+    if (stok[i] == 0) {
+        cout << "Stok " << nama[i] << " habis.\n";
+        return;
+    }
+    stok[i] -= bacaBulat("Banyak keluar", 1, stok[i]);
+    cout << "Stok " << nama[i] << " sekarang " << stok[i] << ".\n";
 }
 
 void cetakMenipis(const string nama[], const int stok[], int jumlah) {
-    cout << "[belum dirinci] cetakMenipis\n";
+    bool ada = false;
+    cout << "\n--- Barang menipis (stok " << BATAS_MENIPIS << " atau kurang) ---\n";
+    for (int i = 0; i < jumlah; i++) {
+        if (stok[i] <= BATAS_MENIPIS) {
+            cout << nama[i] << ": " << stok[i] << "\n";
+            ada = true;
+        }
+    }
+    if (!ada) {
+        cout << "Tidak ada.\n";
+    }
 }
 
 long long hitungNilaiStok(const int harga[], const int stok[], int jumlah) {
-    cout << "[belum dirinci] hitungNilaiStok\n";
-    return 0;
+    long long total = 0;
+    for (int i = 0; i < jumlah; i++) {
+        total += static_cast<long long>(harga[i]) * stok[i];
+    }
+    return total;
 }
 
 void cetakNilaiStok(const int harga[], const int stok[], int jumlah) {
-    cout << "[belum dirinci] cetakNilaiStok\n";
+    cout << "Nilai seluruh stok: " << hitungNilaiStok(harga, stok, jumlah) << "\n";
 }
