@@ -27,7 +27,7 @@ void perbaruiPenghitung(char awal, int& a, int& b, int& c, int& d, int& e);
 void cetakSebaran(int a, int b, int c, int d, int e);
 
 int main() {
-    cout << "=== SiNilai v0.7 ===\n";
+    cout << "=== SiNilai v0.7  ===\n";
     int jumlah_mahasiswa = bacaJumlah();
     cout << fixed << setprecision(2);
 
