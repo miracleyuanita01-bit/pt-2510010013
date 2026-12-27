@@ -21,7 +21,7 @@ int main() {
 
     int pilihan = 0;
     do {
-        cout << "\n=== Laboratorium Rekursi ===\n";
+        cout << "\n=== Laboratorium Rekursi  ===\n";
         cout << "1. Faktorial dan deret\n";
         cout << "2. Pangkat\n";
         cout << "3. Palindrom\n";
