@@ -44,7 +44,7 @@ int main() {
             case 4: rekapHarian(antre, total); break;
             case 5: cariPasien(antre, total); break;
             case 0:
-                cout << (simpanAntrean(antre, total, BERKAS) ? "Tersimpan.\n" : "Gagal menyimpan.\n");
+                cout << (simpanAntrean(antre, total, BERKAS) ? "Tersimpan .\n" : "Gagal menyimpan.\n");
                 break;
         }
     } while (kode != 0);
