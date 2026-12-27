@@ -1,73 +1,92 @@
+// SiNilai v0.3: nilai akhir diubah menjadi huruf mutu dan keterangan kelulusan.
+// Dibangun di atas v0.2. Tabel konversi mengikuti peraturan akademik (lihat kontrak kuliah):
+//   80-100 A | 75-79,9 B+ | 70-74,9 B | 65-69,9 C+ | 60-64,9 C | 40-59,9 D | 0-39,9 E
 #include <iostream>
-#include <iomanip>
 #include <string>
 
 using namespace std;
 
 int main() {
-    double nilaiAkhir;
-    char nilaiHuruf;
-    string status;
-    bool lulus = false;
+    const double BOBOT_KEHADIRAN = 0.10;
+    const double BOBOT_MINGGUAN = 0.45;
+    const double BOBOT_UTS = 0.25;
+    const double BOBOT_UAS = 0.20;
 
-    cout << "=========================================" << endl;
-    cout << "       SISTEM PENILAIAN (SINILAI v0.3)   " << endl;
-    cout << "=========================================" << endl;
-    cout << "Masukkan Nilai Akhir (0 - 100): ";
-    cin >> nilaiAkhir;
+    string nama;
+    string npm;
+    double kehadiran = 0;
+    double mingguan = 0;
+    double uts = 0;
+    double uas = 0;
 
-    if (nilaiAkhir < 0 || nilaiAkhir > 100) {
-        cout << "\n[ERROR] Nilai harus berada dalam rentang 0 sampai 100!" << endl;
-        return 1;
-    }
+    cout << "=== SiNilai v0.3 ===\n";
+    cout << "Nama      : ";
+    getline(cin, nama);
+    cout << "NPM       : ";
+    cin >> npm;
+    cout << "Kehadiran : ";
+    cin >> kehadiran;
+    cout << "Mingguan  : ";
+    cin >> mingguan;
+    cout << "UTS       : ";
+    cin >> uts;
+    cout << "UAS       : ";
+    cin >> uas;
 
-    if (nilaiAkhir >= 85) {
-        nilaiHuruf = 'A';
-    } else if (nilaiAkhir >= 75) {
-        nilaiHuruf = 'B';
-    } else if (nilaiAkhir >= 65) {
-        nilaiHuruf = 'C';
-    } else if (nilaiAkhir >= 50) {
-        nilaiHuruf = 'D';
+    double nilai_akhir = kehadiran * BOBOT_KEHADIRAN + mingguan * BOBOT_MINGGUAN
+                       + uts * BOBOT_UTS + uas * BOBOT_UAS;
+
+    string huruf_mutu;
+    if (nilai_akhir >= 80) {
+        huruf_mutu = "A";
+    } else if (nilai_akhir >= 75) {
+        huruf_mutu = "B+";
+    } else if (nilai_akhir >= 70) {
+        huruf_mutu = "B";
+    } else if (nilai_akhir >= 65) {
+        huruf_mutu = "C+";
+    } else if (nilai_akhir >= 60) {
+        huruf_mutu = "C";
+    } else if (nilai_akhir >= 40) {
+        huruf_mutu = "D";
     } else {
-        nilaiHuruf = 'E';
+        huruf_mutu = "E";
     }
 
-    if (nilaiHuruf == 'A' || nilaiHuruf == 'B' || nilaiHuruf == 'C') {
-        lulus = true;
-    } else {
-        lulus = false;
-    }
+    bool lulus = nilai_akhir >= 60;
 
-    switch (nilaiHuruf) {
+    string keterangan;
+    switch (huruf_mutu[0]) {
         case 'A':
-            status = "Sangat Memuaskan";
+            keterangan = "Sangat baik";
             break;
         case 'B':
-            status = "Memuaskan";
+            keterangan = "Baik";
             break;
         case 'C':
-            status = "Cukup";
+            keterangan = "Cukup";
             break;
         case 'D':
-            status = "Kurang";
+            keterangan = "Kurang";
             break;
         case 'E':
-            status = "Sangat Kurang";
+            keterangan = "Sangat kurang";
             break;
         default:
-            status = "Tidak Valid";
-            break;
+            keterangan = "Tidak dikenal";
     }
 
-    cout << "\n-----------------------------------------" << endl;
-    cout << "HASIL EVALUASI NILAI" << endl;
-    cout << "-----------------------------------------" << endl;
-    cout << "Nilai Akhir  : " << fixed << setprecision(2) << nilaiAkhir << endl;
-    cout << "Nilai Huruf  : " << nilaiHuruf << endl;
-    cout << "Keterangan   : " << status << endl;
-    cout << "Status Lulus : " << (lulus ? "LULUS" : "TIDAK LULUS") << endl;
-    cout << "=========================================" << endl;
+    cout << "\n--- Kartu Nilai Mahasiswa ---\n";
+    cout << "Nama        : " << nama << "\n";
+    cout << "NPM         : " << npm << "\n";
+    cout << "Nilai akhir : " << nilai_akhir << "\n";
+    cout << "Huruf mutu  : " << huruf_mutu << "\n";
+    cout << "Keterangan  : " << keterangan << "\n";
+    if (lulus) {
+        cout << "Status      : Lulus\n";
+    } else {
+        cout << "Status      : Belum lulus\n";
+    }
 
     return 0;
 }
