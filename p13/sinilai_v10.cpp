@@ -68,7 +68,7 @@ int main() {
     int jumlah_e = 0;
     hitungSebaran(daftar, jumlah_mahasiswa, jumlah_a, jumlah_b, jumlah_c, jumlah_d, jumlah_e);
 
-    cout << "\n=== Laporan Kelas ===\n";
+    cout << "\n=== Laporan Kelas  ===\n";
     cout << "Jumlah mahasiswa : " << jumlah_mahasiswa << "\n";
     cout << "Lulus            : " << jumlah_lulus << "\n";
     cout << "Belum lulus      : " << jumlah_mahasiswa - jumlah_lulus << "\n";
