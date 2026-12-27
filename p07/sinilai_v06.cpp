@@ -1,7 +1,6 @@
 // SiNilai v0.6: v0.5 yang tangguh terhadap masukan salah. Dibangun di atas v0.5 (laporan kelas).
 // Yang baru: angka dibaca dengan aman (cin.fail, clear, ignore), nama divalidasi dan dirapikan
-// huruf per huruf. Perhatikan: pola pembacaan aman ditulis berulang untuk empat komponen;
-// itu sengaja, supaya di Pertemuan 9 kamu merasakan sendiri gunanya fungsi.
+// huruf per huruf.
 #include <cctype>
 #include <iomanip>
 #include <iostream>
@@ -9,8 +8,7 @@
 
 using namespace std;
 
-int main()
-{
+int main() {
     const double BOBOT_KEHADIRAN = 0.10;
     const double BOBOT_MINGGUAN = 0.45;
     const double BOBOT_UTS = 0.25;
@@ -18,19 +16,15 @@ int main()
 
     int jumlah_mahasiswa = 0;
     cout << "=== SiNilai v0.6 ===\n";
-    while (cin.fail() || jumlah_mahasiswa < 1)
-    {
+    cout << "Jumlah mahasiswa (paling sedikit 1): ";
+    cin >> jumlah_mahasiswa;
+    while (cin.fail() || jumlah_mahasiswa < 1) {
         cin.clear();
         cin.ignore(1000, '\n');
-
-        cout << "Input tidak valid. Masukkan jumlah mahasiswa: ";
+        cout << "Harus bilangan bulat minimal 1. Jumlah mahasiswa: ";
         cin >> jumlah_mahasiswa;
     }
-    // TODO 1: do-while di atas berputar tanpa henti kalau pengguna mengetik huruf (cin gagal, isi jadi 0).
-    //         Ganti dengan pola input_aman.cpp: baca sekali, lalu while (cin.fail() || jumlah_mahasiswa < 1)
-    //         { cin.clear(); cin.ignore(1000, '\n'); minta lagi; }.
-
-    cin.ignore(1000, '\n'); // buang Enter yang tersisa setelah angka, supaya getline nama tidak memungutnya
+    cin.ignore(1000, '\n');   // buang Enter yang tersisa setelah angka, supaya getline nama tidak memungutnya
 
     cout << fixed << setprecision(2);
 
@@ -44,8 +38,7 @@ int main()
     double nilai_tertinggi = -1;
     string nama_tertinggi;
 
-    for (int i = 1; i <= jumlah_mahasiswa; i++)
-    {
+    for (int i = 1; i <= jumlah_mahasiswa; i++) {
         string nama;
         string npm;
         double kehadiran = 0;
@@ -55,53 +48,40 @@ int main()
 
         cout << "\n--- Mahasiswa ke-" << i << " dari " << jumlah_mahasiswa << " ---\n";
 
-        cout << "Nama      : ";
-        getline(cin, nama);
-        // TODO 2: bungkus pembacaan nama dengan do-while seperti validasi_nama.cpp: ulangi selama nama
-        //         kosong atau hanya spasi, atau mengandung angka. Periksa huruf per huruf dengan for.
-        bool valid;
-
-        do
-        {
-            valid = !nama.empty();
+        bool sah = false;
+        do {
+            cout << "Nama      : ";
+            getline(cin, nama);
+            int panjang = nama.length();
             bool ada_huruf = false;
-
-            for (unsigned char c : nama)
-            {
-                if (isalpha(c))
+            bool ada_angka = false;
+            for (int k = 0; k < panjang; k++) {
+                if (nama[k] != ' ') {
                     ada_huruf = true;
-
-                if (isdigit(c))
-                    valid = false;
+                }
+                if (isdigit(nama[k])) {
+                    ada_angka = true;
+                }
             }
-
-            if (!ada_huruf)
-                valid = false;
-
-            if (!valid)
-            {
-                cout << "Nama tidak valid. Masukkan nama lagi: ";
-                getline(cin, nama);
+            if (!ada_huruf) {
+                cout << "Nama tidak boleh kosong.\n";
+            } else if (ada_angka) {
+                cout << "Nama tidak boleh mengandung angka.\n";
+            } else {
+                sah = true;
             }
+        } while (!sah);
 
-        } while (!valid);
-        // TODO 3: rapikan nama seperti rapikan_nama.cpp: huruf pertama tiap kata besar, sisanya kecil.
-        int panjang = nama.length();
+        int panjang_nama = nama.length();
         bool awal_kata = true;
-        for (int i = 0; i < panjang; i++)
-        {
-            if (nama[i] == ' ')
-            {
+        for (int k = 0; k < panjang_nama; k++) {
+            if (nama[k] == ' ') {
                 awal_kata = true;
-            }
-            else if (awal_kata)
-            {
-                nama[i] = toupper(nama[i]);
+            } else if (awal_kata) {
+                nama[k] = toupper(nama[k]);
                 awal_kata = false;
-            }
-            else
-            {
-                nama[i] = tolower(nama[i]);
+            } else {
+                nama[k] = tolower(nama[k]);
             }
         }
 
@@ -110,74 +90,55 @@ int main()
 
         cout << "Kehadiran : ";
         cin >> kehadiran;
-        // TODO 4: tambahkan while (cin.fail() || kehadiran < 0 || kehadiran > 100) { clear; ignore; minta lagi; }
-        while (cin.fail() || kehadiran < 0 || kehadiran > 100)
-        {
+        while (cin.fail() || kehadiran < 0 || kehadiran > 100) {
             cin.clear();
             cin.ignore(1000, '\n');
-            cout << "Kehadiran tidak valid. Masukkan lagi: ";
+            cout << "Harus angka 0 sampai 100. Kehadiran : ";
             cin >> kehadiran;
         }
         cout << "Mingguan  : ";
         cin >> mingguan;
-        while (cin.fail() || mingguan < 0 || mingguan > 100)
-        {
+        while (cin.fail() || mingguan < 0 || mingguan > 100) {
             cin.clear();
             cin.ignore(1000, '\n');
-            cout << "Mingguan tidak valid. Masukkan lagi: ";
+            cout << "Harus angka 0 sampai 100. Mingguan  : ";
             cin >> mingguan;
         }
         cout << "UTS       : ";
         cin >> uts;
-        while (cin.fail() || uts < 0 || uts > 100)
-        {
+        while (cin.fail() || uts < 0 || uts > 100) {
             cin.clear();
             cin.ignore(1000, '\n');
-            cout << "UTS tidak valid. Masukkan lagi: ";
+            cout << "Harus angka 0 sampai 100. UTS       : ";
             cin >> uts;
         }
         cout << "UAS       : ";
         cin >> uas;
-        while (cin.fail() || uas < 0 || uas > 100)
-        {
+        while (cin.fail() || uas < 0 || uas > 100) {
             cin.clear();
             cin.ignore(1000, '\n');
-            cout << "UAS tidak valid. Masukkan lagi: ";
+            cout << "Harus angka 0 sampai 100. UAS       : ";
             cin >> uas;
         }
-        // TODO 5: ulangi pola TODO 4 untuk mingguan, uts, dan uas (ya, empat kali; catat rasanya).
+        cin.ignore(1000, '\n');   // buang Enter setelah uas, supaya getline nama mahasiswa berikutnya bersih
 
-        cin.ignore(1000, '\n'); // buang Enter setelah uas, supaya getline nama mahasiswa berikutnya bersih
-
-        double nilai_akhir = kehadiran * BOBOT_KEHADIRAN + mingguan * BOBOT_MINGGUAN + uts * BOBOT_UTS + uas * BOBOT_UAS;
+        double nilai_akhir = kehadiran * BOBOT_KEHADIRAN + mingguan * BOBOT_MINGGUAN
+                           + uts * BOBOT_UTS + uas * BOBOT_UAS;
 
         string huruf_mutu;
-        if (nilai_akhir >= 80)
-        {
+        if (nilai_akhir >= 80) {
             huruf_mutu = "A";
-        }
-        else if (nilai_akhir >= 75)
-        {
+        } else if (nilai_akhir >= 75) {
             huruf_mutu = "B+";
-        }
-        else if (nilai_akhir >= 70)
-        {
+        } else if (nilai_akhir >= 70) {
             huruf_mutu = "B";
-        }
-        else if (nilai_akhir >= 65)
-        {
+        } else if (nilai_akhir >= 65) {
             huruf_mutu = "C+";
-        }
-        else if (nilai_akhir >= 60)
-        {
+        } else if (nilai_akhir >= 60) {
             huruf_mutu = "C";
-        }
-        else if (nilai_akhir >= 40)
-        {
+        } else if (nilai_akhir >= 40) {
             huruf_mutu = "D";
-        }
-        else
-        {
+        } else {
             huruf_mutu = "E";
         }
 
@@ -185,41 +146,35 @@ int main()
 
         cout << "  " << left << setw(20) << nama << right << setw(7) << nilai_akhir
              << "  " << left << setw(3) << huruf_mutu;
-        if (lulus)
-        {
+        if (lulus) {
             cout << "Lulus\n";
-        }
-        else
-        {
+        } else {
             cout << "Belum lulus\n";
         }
 
         total_nilai += nilai_akhir;
-        if (lulus)
-        {
+        if (lulus) {
             jumlah_lulus++;
         }
 
-        switch (huruf_mutu[0])
-        {
-        case 'A':
-            jumlah_a++;
-            break;
-        case 'B':
-            jumlah_b++;
-            break;
-        case 'C':
-            jumlah_c++;
-            break;
-        case 'D':
-            jumlah_d++;
-            break;
-        default:
-            jumlah_e++;
+        switch (huruf_mutu[0]) {
+            case 'A':
+                jumlah_a++;
+                break;
+            case 'B':
+                jumlah_b++;
+                break;
+            case 'C':
+                jumlah_c++;
+                break;
+            case 'D':
+                jumlah_d++;
+                break;
+            default:
+                jumlah_e++;
         }
 
-        if (nilai_akhir > nilai_tertinggi)
-        {
+        if (nilai_akhir > nilai_tertinggi) {
             nilai_tertinggi = nilai_akhir;
             nama_tertinggi = nama;
         }
@@ -233,33 +188,22 @@ int main()
     cout << "Tertinggi        : " << nama_tertinggi << " (" << nilai_tertinggi << ")\n";
 
     cout << "\nSebaran huruf mutu:\n";
-    for (char huruf = 'A'; huruf <= 'E'; huruf++)
-    {
+    for (char huruf = 'A'; huruf <= 'E'; huruf++) {
         int banyak = 0;
-        if (huruf == 'A')
-        {
+        if (huruf == 'A') {
             banyak = jumlah_a;
-        }
-        else if (huruf == 'B')
-        {
+        } else if (huruf == 'B') {
             banyak = jumlah_b;
-        }
-        else if (huruf == 'C')
-        {
+        } else if (huruf == 'C') {
             banyak = jumlah_c;
-        }
-        else if (huruf == 'D')
-        {
+        } else if (huruf == 'D') {
             banyak = jumlah_d;
-        }
-        else
-        {
+        } else {
             banyak = jumlah_e;
         }
 
         cout << huruf << " | ";
-        for (int j = 1; j <= banyak; j++)
-        {
+        for (int j = 1; j <= banyak; j++) {
             cout << "#";
         }
         cout << " " << banyak << "\n";

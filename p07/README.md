@@ -1,46 +1,59 @@
-# P07 String dan Validasi Input
+# P07 std::string dan Validasi Masukan
 
-Pertemuan ini membahas manipulasi teks, `std::string`, dan cara menangani input yang tidak valid. Ini merupakan materi terakhir sebelum UTS. Program beralur lurus seperti `gabung_banding.cpp` dan `getline_campur.cpp` tidak memerlukan flowchart.
+Folder kode Pertemuan 7 Pemrograman Terstruktur, pertemuan terakhir sebelum UTS. Program yang punya
+keputusan atau perulangan berpasangan dengan flowchart di modul; dua program yang alurnya lurus
+(`gabung_banding.cpp`, `getline_campur.cpp`) tidak.
 
-## Materi
+## Isi
 
-| Berkas                   | Pokok bahasan                                                                                           |
-| ------------------------ | ------------------------------------------------------------------------------------------------------- |
-| `gabung_banding.cpp`     | Penggabungan dan perbandingan string, `.length()`, serta akses karakter melalui indeks                  |
-| `huruf_per_huruf.cpp`    | Menelusuri string dengan loop untuk menghitung kata/vokal, membalik teks, dan mengubah kapitalisasi     |
-| `rapikan_nama.cpp`       | Membuat huruf awal setiap kata menjadi kapital memakai penanda `awal_kata`, `toupper`, dan `tolower`    |
-| `getline_campur.cpp`     | Newline tersisa sesudah `cin >>` serta pemakaiannya bersama `cin.ignore(1000, '\n')` dan `getline`      |
-| `input_aman.cpp`         | Memulihkan aliran input angka dengan `cin.fail()`, `cin.clear()`, dan `cin.ignore()`                    |
-| `validasi_nama.cpp`      | Mengulang permintaan nama sampai input tidak kosong, bukan hanya spasi, dan bebas angka                 |
-| `sinilai_v06_awal.cpp`   | Kerangka v0.6: menambahkan validasi input angka, pemeriksaan nama, dan pembakuan kapitalisasi pada v0.5 |
-| `contoh_masukan.txt`     | Enam data mahasiswa dengan input penguji yang sengaja salah, termasuk `r2d2`, `abc`, dan `120`          |
-| `.vscode/`, `.gitignore` | Konfigurasi lokal dari pertemuan sebelumnya, termasuk debugger                                          |
+| Berkas | Kegunaan |
+|---|---|
+| `gabung_banding.cpp` | `+`, `==`, `<`, `.length()`, `[posisi]`: dasar-dasar string |
+| `huruf_per_huruf.cpp` | for dari 0 sampai `length() - 1`: hitung kata dan vokal, balik, kapital |
+| `rapikan_nama.cpp` | Huruf Besar Di Awal Kata dengan bendera `awal_kata`, `toupper`, `tolower` |
+| `getline_campur.cpp` | Jebakan Enter yang tersisa setelah `cin >>`; obatnya `cin.ignore(1000, '\n')` disisipkan di praktikum |
+| `input_aman.cpp` | Membaca angka dengan aman: `cin.fail()`, `cin.clear()`, `cin.ignore()`; penyembuh perulangan tanpa henti P5 |
+| `validasi_nama.cpp` | do-while sampai nama sah: tidak kosong, bukan hanya spasi, tanpa angka |
+| `sinilai_v06_awal.cpp` | Starter SiNilai v0.6: v0.5 utuh, lengkapi pembacaan aman dan validasi serta perapian nama |
+| `contoh_masukan.txt` | Enam mahasiswa dengan masukan sengaja berantakan: nama kosong, `r2d2`, `abc`, `120` |
+| `.vscode/`, `.gitignore` | Sama dengan Pertemuan 6 (termasuk `launch.json` debugger) |
 
-## Hasil uji SiNilai v0.6
+## Kasus uji SiNilai v0.6 (`./sinilai_v06 < contoh_masukan.txt`)
 
-Jalankan dengan `./sinilai_v06 < contoh_masukan.txt`. Masukan mencakup variasi kapitalisasi `siti AMINAH` dan `BUDI SANTOSO`, baris kosong, nama `r2d2`, teks `abc` pada nilai mingguan, serta nilai UTS `120`. Program harus menolak input yang tidak valid, meminta input pengganti, merapikan nama, dan menghasilkan laporan berikut.
+Data mahasiswanya sama dengan Pertemuan 6, tetapi berkasnya berisi jebakan: nama ditulis
+`siti AMINAH` dan `BUDI SANTOSO`, ada baris kosong sebelum nama Budi, ada nama `r2d2` sebelum Rina,
+ada `abc` untuk nilai mingguan Dewi, dan `120` untuk UTS Eko. Program yang benar menolak semua jebakan
+itu, meminta ulang, merapikan nama, dan menghasilkan laporan yang persis sama dengan v0.5:
 
-| Mahasiswa     | Nilai akhir | Huruf | Status      |
-| ------------- | ----------: | ----- | ----------- |
-| Siti Aminah   |       83.97 | A     | Lulus       |
-| Budi Santoso  |       67.75 | C+    | Lulus       |
-| Rina Wati     |       49.50 | D     | Belum lulus |
-| Dewi Lestari  |       90.00 | A     | Lulus       |
-| Eko Prasetyo  |       71.00 | B     | Lulus       |
-| Fajar Nugroho |       25.75 | E     | Belum lulus |
+| Mahasiswa (sudah dirapikan) | Nilai akhir | Huruf | Status |
+|---|---|---|---|
+| Siti Aminah | 83.97 | A | Lulus |
+| Budi Santoso | 67.75 | C+ | Lulus |
+| Rina Wati | 49.50 | D | Belum lulus |
+| Dewi Lestari | 90.00 | A | Lulus |
+| Eko Prasetyo | 71.00 | B | Lulus |
+| Fajar Nugroho | 25.75 | E | Belum lulus |
 
-Rekap kelas: 6 mahasiswa, 4 lulus, 2 belum lulus, rerata 64.66, tertinggi Dewi Lestari (90.00), dan sebaran A 2, B 1, C 1, D 1, E 1. Nilai B+ dihitung dalam kelompok B; C+ dihitung dalam kelompok C.
+Laporan kelas: 6 mahasiswa, 4 lulus, 2 belum lulus, rata-rata 64.66, tertinggi Dewi Lestari (90.00),
+sebaran A 2, B 1, C 1, D 1, E 1.
 
-Starter berjalan dengan data bersih, tetapi belum menangani seluruh input jebakan pada file contoh. Lengkapi bagian tersebut untuk memperoleh laporan yang sesuai.
+Starter (`sinilai_v06_awal.cpp`) berjalan benar untuk masukan yang bersih, tetapi menghasilkan
+laporan kacau untuk `contoh_masukan.txt`: itulah yang harus kamu perbaiki.
 
-## Pengumpulan
+## Yang dikumpulkan mahasiswa
 
-Letakkan `sinilai_v06.cpp` dan README tugas di folder `p07` repositori `pt-NPM`. Lihat Modul Pertemuan 7 bagian E.
+Folder `p07` di repository `pt-NPM` berisi `sinilai_v06.cpp`. Lihat Modul Pertemuan 7 bagian E.
 
 ## Deklarasi AI
 
-AI yang digunakan: ChatGPT (OpenAI).
+Tuliskan AI yang digunakan, prompt, dan umpan balik AI
 
-Prompt: "Bagaimana cara membuat validasi nama pada program SiNilai v0.6 menggunakan C++ agar input yang kosong, hanya berisi spasi, atau mengandung angka ditolak? Jelaskan juga cara mengulang input sampai nama yang dimasukkan benar."
+**AI yang digunakan:** Claude (Anthropic)
 
-Umpan balik AI: ChatGPT menyarankan untuk memeriksa apakah nama kosong atau hanya berisi spasi, kemudian menelusuri setiap karakter untuk memastikan tidak terdapat angka. Jika input tidak memenuhi ketentuan, program akan meminta pengguna memasukkan nama kembali. Saya menerapkan dan menguji saran tersebut menggunakan contoh masukan yang telah disediakan.
+**Untuk apa:** mengisi TODO 1 sampai 5 pada starter `sinilai_v06.cpp`.
+
+**Prompt:** "Kumpulkan tautan repository proyek pt-NPM/p07 yang berisi: sinilai_v06.cpp yang bebas error dan warning (laporan sama dengan v0.5, masukan jebakan ditolak, nama dirapikan) dan README.md untuk Deklarasi AI. buatkan ulang aja" (dilampiri modul dan starter P07).
+
+**Umpan balik AI:** TODO diisi. Build dengan `-Wall -Wextra -Wpedantic` bersih; `contoh_masukan.txt` menghasilkan bagian laporan yang sama dengan v0.5; huruf, angka di luar rentang, nama kosong, dan nama berangka ditolak.
+
+**Cara saya memeriksa:** (isi sendiri)
