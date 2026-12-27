@@ -49,9 +49,9 @@ main
 | `panggilPasien` | Memanggil pasien berikutnya. | `Pasien antre[], int total` | `void` | 2 |
 | `daftarMenunggu` | Menampilkan pasien yang menunggu. | `const Pasien antre[], int total` | `void` | 2 |
 | `rekapHarian` | Menampilkan jumlah terdaftar, dilayani, dan menunggu. | `const Pasien antre[], int total` | `void` | 2 |
-| `cariPasien` | Mencari pasien berdasarkan nama. | `const Pasien antre[], int total` | `void` | 3 |
-| `muatAntrean` | Memuat data dari berkas teks. | `Pasien antre[], string nama_berkas` | `int` | 3 |
-| `simpanAntrean` | Menyimpan data ke berkas teks. | `const Pasien antre[], int total, string nama_berkas` | `bool` | 3 |
+| `cariPasien` | Mencari pasien berdasarkan nama. | `const Pasien antre[], int total` | `void` | 3 (Pertemuan 16) |
+| `muatAntrean` | Memuat data dari berkas teks. | `Pasien antre[], string nama_berkas` | `int` | 3 (Pertemuan 16) |
+| `simpanAntrean` | Menyimpan data ke berkas teks. | `const Pasien antre[], int total, string nama_berkas` | `bool` | 3 (Pertemuan 16) |
 
 ## 5. Rencana tahap
 

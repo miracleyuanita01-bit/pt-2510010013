@@ -1,0 +1,5 @@
+1;1;Norhayati;demam
+2;1;Rahmadi;batuk
+3;0;Lisa Amelia;sakit gigi
+4;0;Hendra;pusing
+5;0;Aulia;flu
